@@ -102,12 +102,37 @@ public struct ProviderSetup: Sendable {
         self.preset = preset
         self.format = format.flatMap { preset.formats.contains($0) ? $0 : nil } ?? preset.format
         let b = (baseURL ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        self.baseURL = b.isEmpty ? preset.baseURL : b
+        self.baseURL = Self.normalizedBaseURL(b.isEmpty ? preset.baseURL : b, format: self.format)
         // Custom endpoints in Anthropic format default to x-api-key only when nothing was chosen.
         self.auth = auth ?? preset.auth
         self.model = model.trimmingCharacters(in: .whitespacesAndNewlines)
         self.key = key
     }
+    /// A base URL given as just a host ("https://gateway.example.com" or with a trailing "/") gets "/v1" for the
+    /// OpenAI and Anthropic formats: their paths are /v1/responses, /v1/chat/completions and /v1/messages, and
+    /// OpenAI-compatible servers (LiteLLM, vLLM, llama.cpp, Ollama, LM Studio) serve them under /v1. A URL that already
+    /// has a path is used as typed. Gemini and Bedrock are left alone.
+    public static func normalizedBaseURL(_ raw: String, format: WireFormat) -> String {
+        var s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        while s.hasSuffix("/") { s.removeLast() }
+        guard [.responses, .chat, .anthropic].contains(format), let u = URL(string: s), u.host != nil,
+              u.path.isEmpty || u.path == "/", u.query == nil else { return s }
+        return s + "/v1"
+    }
+
+    /// The URL a request goes to (shown in Settings), or nil when the base URL is not usable.
+    public var requestURL: String? {
+        let path: String
+        switch format {
+        case .responses: path = "responses"
+        case .chat: path = "chat/completions"
+        case .anthropic: path = "messages"
+        case .gemini: path = "models/\(model.isEmpty ? "<model>" : model):generateContent"
+        case .bedrock: return nil
+        }
+        return (try? endpoint(baseURL, path))?.absoluteString
+    }
+
     /// Dialect: presets fix it; a custom endpoint pointing at a known host behaves like that host.
     public var dialect: ChatDialect {
         if preset.id != "custom" { return preset.dialect }

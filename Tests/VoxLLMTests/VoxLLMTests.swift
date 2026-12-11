@@ -497,4 +497,31 @@ final class VoxLLMTests: XCTestCase {
         XCTAssertTrue(LLMTestCheck.warnings(cap: cap, first: r, second: nil, staticChars: 100, local: false)
             .contains { $0.hasPrefix("Reasoning not disabled") })
     }
+
+    func testBaseURLNormalisation() {
+        let n = ProviderSetup.normalizedBaseURL
+        XCTAssertEqual(n("https://gateway.example.com/", .anthropic), "https://gateway.example.com/v1")
+        XCTAssertEqual(n("https://gateway.example.com", .responses), "https://gateway.example.com/v1")
+        XCTAssertEqual(n(" http://localhost:8080 ", .chat), "http://localhost:8080/v1")
+        XCTAssertEqual(n("https://gateway.example.com/v1/", .chat), "https://gateway.example.com/v1")
+        XCTAssertEqual(n("https://openrouter.ai/api/v1", .chat), "https://openrouter.ai/api/v1")
+        XCTAssertEqual(n("https://gateway.example.com/openai", .chat), "https://gateway.example.com/openai")   // a path: as typed
+        XCTAssertEqual(n("https://generativelanguage.googleapis.com", .gemini), "https://generativelanguage.googleapis.com")
+        let custom = ProviderPreset.find("custom")
+        let s = ProviderSetup(preset: custom, format: .anthropic, baseURL: "https://gateway.example.com/", model: "m", key: nil)
+        XCTAssertEqual(s.baseURL, "https://gateway.example.com/v1")
+        XCTAssertEqual(s.requestURL, "https://gateway.example.com/v1/messages")
+    }
+
+    func testNotFoundHint() {
+        var r = URLRequest(url: URL(string: "https://gateway.example.com/messages?key=secret")!)
+        r.httpMethod = "POST"
+        let h = HTTP.notFoundHint(404, r)
+        XCTAssertTrue(h.contains("POST https://gateway.example.com/messages was not found"))
+        XCTAssertTrue(h.contains("usually end with /v1"))
+        XCTAssertFalse(h.contains("secret"))
+        r.url = URL(string: "https://gateway.example.com/v1/messages")
+        XCTAssertTrue(HTTP.notFoundHint(404, r).contains("Check the base URL and the model id"))
+        XCTAssertEqual(HTTP.notFoundHint(400, r), "")
+    }
 }

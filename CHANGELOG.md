@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.4 (2026-12-11)
+- Custom / OpenAI- / Anthropic-format endpoints: a base URL given as just a host ("https://gateway.example.com/") gets
+  "/v1" (requests went to /messages instead of /v1/messages → HTTP 404). URLs with a path are used as typed; Gemini
+  and Bedrock unchanged
+- HTTP 404 errors name the requested URL ("POST https://…/messages was not found") and suggest /v1 when the path has
+  none; query parameters are never shown
+- Settings → Models: "Requests go to …" under the base URL shows the full request URL
+- Tests: base URL normalisation and the 404 hint (32 VoxLLM tests)
+
 ## v0.5.3 (2026-12-11)
 - Default speech model for new installs is Breeze-ASR-25 Q8 (1.6 GB download, ~0.8 GB less memory than FP16,
   accuracy close to FP16); listed first in Settings → Models. Existing settings keep the model they use.

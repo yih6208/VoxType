@@ -26,6 +26,13 @@ struct ProviderFields: View {
     }
     private var model: String { config.wrappedValue.model.isEmpty ? (preset.models.first?.id ?? "") : config.wrappedValue.model }
 
+    /// The full URL of a cleanup request with the current settings (base URL normalised like the adapter does).
+    private var requestURL: String? {
+        let c = config.wrappedValue
+        let fmt = c.format.flatMap(WireFormat.init(rawValue:)) ?? preset.format
+        return ProviderSetup(preset: preset, format: fmt, baseURL: c.baseURL, model: c.model, key: nil).requestURL
+    }
+
     var body: some View {
         Group {
             if preset.formats.count > 1 {
@@ -38,6 +45,9 @@ struct ProviderFields: View {
             if provider == .custom || preset.local {
                 TextField("Base URL", text: config.baseURL,
                           prompt: Text(preset.baseURL.isEmpty ? "https://gateway.example.com/v1" : preset.baseURL))
+                if let url = requestURL {
+                    Text("Requests go to \(url)").font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                }
             }
             if provider == .custom {
                 Picker("Authentication", selection: Binding(

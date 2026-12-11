@@ -110,12 +110,29 @@ public enum HTTP {
         let (data, resp) = try await session.data(for: req)
         let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(code) else {
-            throw LLMError.http(code, Redact.text(errorMessage(data), secret: secret))
+            throw LLMError.http(code, Redact.text(errorMessage(data) + notFoundHint(code, req), secret: secret))
         }
         guard let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
             throw LLMError.badReply(String(data: data, encoding: .utf8)?.prefix(200).description ?? "")
         }
         return obj
+    }
+
+    /// A 404 almost always means a wrong base URL (or model id): name the URL that was requested, and suggest /v1
+    /// when its path has none (e.g. base URL "https://gateway.example.com/" → POST .../messages).
+    static func notFoundHint(_ code: Int, _ req: URLRequest) -> String {
+        guard code == 404, let url = req.url else { return "" }
+        var u = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        u?.query = nil                                      // never echo query parameters (some carry keys)
+        let shown = u?.string ?? url.absoluteString
+        var hint = " — \(req.httpMethod ?? "GET") \(shown) was not found."
+        let host = url.host ?? ""
+        if !url.path.contains("/v1"), !host.hasSuffix("amazonaws.com"), !host.hasSuffix("googleapis.com") {
+            hint += " Check the base URL: OpenAI- / Anthropic-compatible endpoints usually end with /v1."
+        } else {
+            hint += " Check the base URL and the model id."
+        }
+        return hint
     }
 
     /// GET for list / metadata endpoints (warm-up, Fetch models).
