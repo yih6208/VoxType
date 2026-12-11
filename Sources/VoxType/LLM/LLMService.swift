@@ -17,7 +17,8 @@ final class LLMService {
         quirks = LLMQuirks(file: Storage.dir.appendingPathComponent("llm_quirks.json"))
     }
 
-    /// Provider + model + base URL + key for a non-Bedrock provider (nil for Bedrock).
+    /// Provider + model + base URL + key for a non-Bedrock provider (nil for Bedrock). Uses the key only if it was
+    /// already loaded (`loadKey`): never touches the Keychain, so it is safe on the main thread.
     func setup(for s: AppSettings) -> ProviderSetup? {
         guard s.llmProvider != .bedrock else { return nil }
         let preset = ProviderPreset.find(s.llmProvider.rawValue)
@@ -25,7 +26,17 @@ final class LLMService {
         let model = cfg.model.isEmpty ? (preset.models.first?.id ?? "") : cfg.model
         return ProviderSetup(preset: preset, format: cfg.format.flatMap(WireFormat.init(rawValue:)), baseURL: cfg.baseURL,
                              auth: cfg.auth.flatMap(AuthStyle.init(rawValue:)), model: model,
-                             key: keys.key(preset.id).0)
+                             key: keys.cached(preset.id)?.0)
+    }
+
+    /// Reads the current provider's API key in the background (a Keychain permission dialog must not block the UI).
+    func loadKey(_ s: AppSettings) async {
+        guard s.llmProvider != .bedrock else { return }
+        _ = await keys.load(ProviderPreset.find(s.llmProvider.rawValue).id)
+    }
+
+    private func keyLoaded(_ s: AppSettings) -> Bool {
+        s.llmProvider == .bedrock || keys.cached(ProviderPreset.find(s.llmProvider.rawValue).id) != nil
     }
 
     func cloud(for s: AppSettings) throws -> CloudLLM {
@@ -76,6 +87,7 @@ final class LLMService {
         req.uncertain = uncertain
         req.historyFixes = historyFixes
         req.context = context
+        await loadKey(s)
         let t0 = Date()
         let reply: LLMReply
         do {
@@ -109,6 +121,7 @@ final class LLMService {
     /// Settings → Test: two cleanup requests with the real prompt (your vocabulary and rules), so the second one
     /// shows whether the provider's prompt cache is used.
     func test(s: AppSettings, terms: [String], replacements: [Replacement], engine: EngineManager) async -> LLMTestOutcome {
+        await loadKey(s)
         let samples = ["呃 那個 今天下午三點要開會 討論軟體更新", "嗯 我們明天再 review 一下那個 GitHub 的 PR 好不好"]
         var runs: [LLMTestRun] = []
         var outcome = LLMTestOutcome()
@@ -140,6 +153,10 @@ final class LLMService {
     /// `next`: the request the coming dictation will send (without text-dependent parts); its static prompt
     /// is pre-written to the provider's prompt cache where the provider supports that.
     func warm(_ s: AppSettings, next: LLMRequest? = nil, ifIdleFor idle: TimeInterval = 120) {
+        if !keyLoaded(s) {                           // read the key off the main thread first, then warm
+            Task { await self.loadKey(s); self.warm(s, next: next, ifIdleFor: idle) }
+            return
+        }
         let k = key(s)
         if let last = lastCall[k], Date().timeIntervalSince(last) < idle { return }
         guard !warming.contains(k) else { return }

@@ -81,7 +81,10 @@ struct ProviderFields: View {
             Text(preset.note + ". Suggested models are from the provider's model list (2026-12); any model id works. Only the recognized text is sent (never audio).")
                 .font(.caption).foregroundStyle(.secondary)
         }
-        .onAppear { keySource = state.llm.keys.source(provider.rawValue) }
+        .task(id: provider) {
+            keySource = state.llm.keys.cached(provider.rawValue)?.1 ?? .none
+            keySource = await state.llm.keys.load(provider.rawValue).1     // off the main thread (Keychain dialog)
+        }
     }
 
     @ViewBuilder
@@ -113,12 +116,12 @@ struct ProviderFields: View {
                 let err = state.llm.keys.save(keyInput, provider: provider.rawValue)
                 keyMessage = err ?? "Saved in the Keychain"
                 if err == nil { keyInput = "" }
-                keySource = state.llm.keys.source(provider.rawValue)
+                keySource = state.llm.keys.cached(provider.rawValue)?.1 ?? .none
                 state.llm.warm(state.settings, ifIdleFor: 0)
             }.disabled(keyInput.trimmingCharacters(in: .whitespaces).isEmpty)
             Button("Delete") {
                 state.llm.keys.delete(provider.rawValue)
-                keySource = state.llm.keys.source(provider.rawValue)
+                keySource = state.llm.keys.cached(provider.rawValue)?.1 ?? .none
                 keyMessage = "Deleted from the Keychain"
             }.disabled(keySource != .keychain)
         }
@@ -140,10 +143,11 @@ struct ProviderFields: View {
     }
 
     private func fetchModels() {
-        guard let st = state.llm.setup(for: state.settings) else { return }
         fetching = true
         fetchMessage = nil
         Task {
+            await state.llm.loadKey(state.settings)
+            guard let st = state.llm.setup(for: state.settings) else { fetching = false; return }
             do {
                 fetched = try await ModelList.fetch(st)
                 fetchMessage = fetched.isEmpty ? "The provider returned no models" : "\(fetched.count) models"

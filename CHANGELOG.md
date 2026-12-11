@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.5 (2026-12-11)
+- Fix: the app no longer freezes (blank Settings window, no shortcuts, no model load) while macOS shows a Keychain
+  permission dialog. API keys are read on a background queue once per launch and cached; requests, warm-up, Test and
+  Fetch models wait for the key asynchronously, and the Settings key row updates when it arrives. The dialog itself
+  still appears after an update changed the app's signature (answer "Always Allow"; Developer ID builds keep access
+  across updates)
+
 ## v0.5.4 (2026-12-11)
 - Custom / OpenAI- / Anthropic-format endpoints: a base URL given as just a host ("https://gateway.example.com/") gets
   "/v1" (requests went to /messages instead of /v1/messages → HTTP 404). URLs with a path are used as typed; Gemini

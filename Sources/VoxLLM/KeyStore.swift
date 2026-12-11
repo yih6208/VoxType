@@ -20,9 +20,29 @@ public final class KeyStore: @unchecked Sendable {
 
     public static func envName(_ provider: String) -> String { "VOXTYPE_\(provider.uppercased())_API_KEY" }
 
-    /// Key for a provider and where it came from.
-    public func key(_ provider: String) -> (String?, KeySource) {
-        if let k = keychainValue(provider), !k.isEmpty { return (k, .keychain) }
+    /// Key for a provider and where it came from. Blocking: the first read of an item can wait for a Keychain
+    /// permission dialog (e.g. after an app update changed the code signature), so the app calls `load` instead and
+    /// never reads the Keychain on the main thread.
+    public func key(_ provider: String) -> (String?, KeySource) { resolve(provider, keychainValue(provider)) }
+
+    /// The key if it was already read in this session (no Keychain access), else nil.
+    public func cached(_ provider: String) -> (String?, KeySource)? {
+        lock.lock(); let c = cache[provider]; lock.unlock()
+        guard let c else { return nil }
+        return resolve(provider, c)
+    }
+
+    /// Reads the key on a background queue (once per session; later calls return the cached value).
+    public func load(_ provider: String) async -> (String?, KeySource) {
+        if let c = cached(provider) { return c }
+        return await withCheckedContinuation { cont in
+            queue.async { cont.resume(returning: self.key(provider)) }
+        }
+    }
+    private let queue = DispatchQueue(label: "voxtype.keystore", qos: .userInitiated)
+
+    private func resolve(_ provider: String, _ keychain: String?) -> (String?, KeySource) {
+        if let k = keychain, !k.isEmpty { return (k, .keychain) }
         if let e = ProcessInfo.processInfo.environment[Self.envName(provider)], !e.isEmpty { return (e, .environment) }
         return (nil, .none)
     }
@@ -57,14 +77,14 @@ public final class KeyStore: @unchecked Sendable {
             add[kSecAttrLabel as String] = "VoxType \(provider) API key"
             status = SecItemAdd(add as CFDictionary, nil)
         }
-        lock.lock(); cache[provider] = nil; lock.unlock()
+        lock.lock(); cache[provider] = status == errSecSuccess ? .some(trimmed) : nil; lock.unlock()
         return status == errSecSuccess ? nil : (SecCopyErrorMessageString(status, nil) as String? ?? "Keychain error \(status)")
     }
 
     @discardableResult
     public func delete(_ provider: String) -> Bool {
         let status = SecItemDelete(baseQuery(provider) as CFDictionary)
-        lock.lock(); cache[provider] = nil; lock.unlock()
+        lock.lock(); cache[provider] = .some(nil); lock.unlock()
         return status == errSecSuccess || status == errSecItemNotFound
     }
 
