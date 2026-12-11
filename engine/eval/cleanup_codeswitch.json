@@ -1,0 +1,7 @@
+[
+ {"raw": "我已經把 log 傳到 slap 的頻道裡面了", "uncertain": [{"text": "slap", "p": 0.26, "candidates": ["Slack"]}, {"text": "log", "p": 0.28, "candidates": []}], "must": ["log", "Slack"], "mustnot": ["日誌", "檔案"]},
+ {"raw": "這個 bug 我明天再修", "uncertain": [{"text": "bug", "p": 0.31, "candidates": []}], "must": ["bug"], "mustnot": ["錯誤", "問題"]},
+ {"raw": "等一下 meeting 的時候再討論", "uncertain": [{"text": "meeting", "p": 0.35, "candidates": []}], "must": ["meeting"], "mustnot": ["會議"]},
+ {"raw": "這個 build 跑了很久還沒好", "uncertain": [{"text": "build", "p": 0.3, "candidates": []}], "must": ["build"], "mustnot": ["建置", "編譯"]},
+ {"raw": "我把 crash 的 dump 檔放在共用資料夾", "uncertain": [{"text": "dump", "p": 0.29, "candidates": []}], "must": ["crash", "dump"], "mustnot": ["當機", "崩潰"]}
+]

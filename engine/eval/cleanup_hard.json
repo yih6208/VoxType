@@ -1,0 +1,4 @@
+[
+  {"raw": "我們目前試用新的資料庫效果還不錯", "must": ["使用"], "mustnot": ["試用"],
+   "note": "Synthetic ambiguous case (not scored by default): 試用 (trying out) is a valid reading, 使用 is only implied by outside context. SETS=eval/cleanup_hard.json scores it."}
+]

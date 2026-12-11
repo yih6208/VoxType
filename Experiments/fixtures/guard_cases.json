@@ -1,0 +1,320 @@
+{
+ "source": "synthetic sample (hand-written transcripts and LLM-style replies; no real user data). Replace with replies logged from your own runs.",
+ "cases": [
+  {
+   "id": "sample|0",
+   "transcript": "那 v of s a 應該等於 0",
+   "reply": "<check>v of s -> VDS (電壓)</check>\n\n<result>那 Vds 應該等於 0。</result>",
+   "result": "那 Vds 應該等於 0。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|1",
+   "transcript": "呃 那個 今天下午三點要開會 討論軟體更新",
+   "reply": "<check></check>\n<result>今天下午 3 點要開會，討論軟體更新。</result>",
+   "result": "今天下午 3 點要開會，討論軟體更新。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|2",
+   "transcript": "嗯 我們明天再 review 一下那個 吉特哈伯 的 PR 好不好",
+   "reply": "<check></check>\n<result>我們明天再 review 一下那個 GitHub 的 PR，好不好？</result>",
+   "result": "我們明天再 review 一下那個 GitHub 的 PR，好不好？",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|3",
+   "transcript": "幫我把這個 Jason 檔的格式整理一下",
+   "reply": "<check></check>\n<result>幫我把這個 JSON 檔的格式整理一下。</result>",
+   "result": "幫我把這個 JSON 檔的格式整理一下。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|4",
+   "transcript": "這個 pumper 寫得太長了 我們把它縮短一點",
+   "reply": "<check></check>\n<result>這個 prompt 寫得太長了，我們把它縮短一點。</result>",
+   "result": "這個 prompt 寫得太長了，我們把它縮短一點。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|5",
+   "transcript": "他聽完之後頭也不回地陽昌而去",
+   "reply": "<check>陽昌而去 -> 揚長而去</check>\n<result>他聽完之後頭也不回地揚長而去。</result>",
+   "result": "他聽完之後頭也不回地揚長而去。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|6",
+   "transcript": "我把報告上傳到共享資料架了 你等一下可以看",
+   "reply": "<check>資料架 -> 資料夾</check>\n<result>我把報告上傳到共享資料夾了，你等一下可以看。</result>",
+   "result": "我把報告上傳到共享資料夾了，你等一下可以看。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|7",
+   "transcript": "我把報告上傳到共享資料架了 你等一下可以看",
+   "reply": "<check></check>\n<result>我已經將報告上傳至共用雲端資料夾，請您稍後查閱。</result>",
+   "result": "我已經將報告上傳至共用雲端資料夾，請您稍後查閱。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|8",
+   "transcript": "那個裝置連上 Wi-Fi 之後 大概十分鐘就斷線了",
+   "reply": "<check></check>\n<result>那個裝置連上 Wi-Fi 之後，大概 10 分鐘就斷線了。</result>",
+   "result": "那個裝置連上 Wi-Fi 之後，大概 10 分鐘就斷線了。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|9",
+   "transcript": "記憶體至少要一百二十八 GB 才夠 然後硬碟要兩 TB",
+   "reply": "<check></check>\n<result>記憶體至少要 128 GB 才夠，然後硬碟要 2 TB。</result>",
+   "result": "記憶體至少要 128 GB 才夠，然後硬碟要 2 TB。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|10",
+   "transcript": "um so I I think we should uh ship it tomorrow you know",
+   "reply": "<check></check>\n<result>So I think we should ship it tomorrow.</result>",
+   "result": "So I think we should ship it tomorrow.",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|11",
+   "transcript": "I need to by a new charger for my laptop",
+   "reply": "<check>by -> buy</check>\n<result>I need to buy a new charger for my laptop.</result>",
+   "result": "I need to buy a new charger for my laptop.",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|12",
+   "transcript": "我們明天下午三點半在三樓開會",
+   "reply": "<check></check>\n<result>We have a meeting on the third floor at 3:30 tomorrow afternoon.</result>",
+   "result": "We have a meeting on the third floor at 3:30 tomorrow afternoon.",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "translate"
+  },
+  {
+   "id": "sample|13",
+   "transcript": "這個函式回傳的是一個陣列 然後 然後我們再把它排序",
+   "reply": "<check></check>\n<result>這個函式回傳的是一個陣列，然後我們再把它排序。</result>",
+   "result": "這個函式回傳的是一個陣列，然後我們再把它排序。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  },
+  {
+   "id": "sample|14",
+   "transcript": "這個函式回傳的是一個陣列 然後我們再把它排序",
+   "reply": "<check></check>\n<result>這個函式會回傳一個已排序的串列，之後不用再處理。</result>",
+   "result": "這個函式會回傳一個已排序的串列，之後不用再處理。",
+   "rules": [
+    {
+     "from": "吉特哈伯",
+     "to": "GitHub"
+    },
+    {
+     "from": "Jason",
+     "to": "JSON"
+    },
+    {
+     "from": "pumper",
+     "to": "prompt"
+    }
+   ],
+   "task": "clean"
+  }
+ ]
+}

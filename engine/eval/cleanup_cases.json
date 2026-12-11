@@ -1,0 +1,19 @@
+[
+  {"raw": "他講話常常中英文夾在一起講得很講雜", "must": ["夾雜"], "mustnot": ["講雜"],
+   "note": "Synthetic sample case (homophone fix). Replace this file with cases from your own dictations."},
+  {"raw": "他聽完之後頭也不回地陽昌而去", "must": ["揚長而去"], "mustnot": ["陽昌"],
+   "note": "Synthetic. Same pair as the <check> example in the zh prompt profile: a regression check only."},
+  {"raw": "看完那部電影大家都感動得痛苦流淌", "must": ["痛哭流涕"], "mustnot": ["流淌"],
+   "note": "Synthetic: fixed collocation misheard as similar-sounding words."},
+  {"raw": "每一步都要留下可以回覆的 commit 才不會出事", "must_any": [["回復", "回溯", "還原", "復原", "回滾", "回退"]], "mustnot": ["回覆"],
+   "note": "Synthetic: 回覆 (reply) is wrong for a commit; accept any restore / revert word."},
+  {"raw": "我把報告上傳到共享資料架了", "must": ["資料夾"], "mustnot": ["資料架"]},
+  {"raw": "這個步驟的目地是先確認環境沒問題", "must": ["目的"], "mustnot": ["目地"]},
+  {"raw": "這份文件我明天早上會在檢查一次", "must": ["再檢查"], "mustnot": ["在檢查"]},
+  {"raw": "今天天氣很好我們中午去公園散步", "same": true},
+  {"raw": "這個函式回傳的是一個陣列", "same": true},
+  {"raw": "明天的會議改到下午兩點", "same": true},
+  {"raw": "我已經把 pull request 送出去了", "same": true},
+  {"raw": "這本書的內容比我想像的還要有趣", "same": true},
+  {"raw": "記得出門前把窗戶關好", "same": true}
+]

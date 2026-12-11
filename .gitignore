@@ -1,0 +1,35 @@
+# build outputs
+.build/
+dist/
+Experiments/**/.build/
+Experiments/**/build/
+*.xcodeproj/xcuserdata/
+.swiftpm/
+.DS_Store
+
+# Python environments and caches
+engine/.venv/
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+
+# models, datasets, vendor clones (download / clone them yourself)
+models/
+datasets/
+*.safetensors
+!Sources/VoxASR/Resources/mel_filters.safetensors
+!Experiments/mlx-whisper-swift/Sources/MLXWhisper/Resources/mel_filters.safetensors
+*.gguf
+*.bin
+Experiments/**/vendor/
+
+# generated audio and eval outputs (may contain your own speech / vocabulary)
+*.wav
+*.aiff
+engine/eval/tts/
+engine/eval/results/
+engine/eval/audit/
+engine/eval/_baseline_server.py
+Experiments/**/results/
+Experiments/fixtures/asr_python_q8.json

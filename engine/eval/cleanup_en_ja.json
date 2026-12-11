@@ -1,0 +1,12 @@
+[
+ {"language": "en", "raw": "I could of finished it yesterday but the meeting ran late", "must": ["could have"], "mustnot": ["could of"]},
+ {"language": "en", "raw": "for all intensive purposes the project is done", "must": ["intents and purposes"]},
+ {"language": "en", "raw": "their going to send the report tomorrow morning", "must": ["They're"], "note": "case-sensitive must: sentence start"},
+ {"language": "en", "raw": "I need to by a new charger for my laptop", "must": ["buy"], "mustnot": [" by a"]},
+ {"language": "en", "raw": "Can you send me the slides before the call", "same": true},
+ {"language": "en", "raw": "The weather was nice so we walked to the station", "same": true},
+ {"language": "ja", "raw": "このアプリは以外と使いやすいです", "must": ["意外と"]},
+ {"language": "ja", "raw": "会議の議事禄を共有してください", "must": ["議事録"]},
+ {"language": "ja", "raw": "明日の打ち合わせは十時からです", "same": true},
+ {"language": "ja", "raw": "この資料は来週までに確認しておきます", "same": true}
+]
